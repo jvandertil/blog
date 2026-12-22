@@ -12,19 +12,19 @@
   <ItemGroup>
     <ProjectReference Include="..\StronglyTypedBicepGenerator\StronglyTypedBicepGenerator.csproj" />
     
-    <PackageReference Include="Fallout.Common" Version="10.5.0" />
+    <PackageReference Include="Fallout.Common" Version="10.5.1" />
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.12.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
 
     <PackageReference Include="Humanizer" Version="3.0.10" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
-    <PackageReference Include="Verify.MSTest" Version="33.7.2" />
+    <PackageReference Include="Verify.MSTest" Version="33.9.4" />
     <PackageReference Include="Verify.SourceGenerators" Version="2.5.0" />
 </ItemGroup>
 
   <PropertyGroup>
     <Verify_SponsorshipExemption>OpenSource</Verify_SponsorshipExemption>
-    <Verify_SponsorshipExemptionUntil>2027-10</Verify_SponsorshipExemptionUntil>
+    <Verify_SponsorshipExemptionUntil>2027-12</Verify_SponsorshipExemptionUntil>
   </PropertyGroup>
   
 </Project>
