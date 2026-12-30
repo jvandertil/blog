@@ -18,7 +18,7 @@
     {{ end }}
 </ul>
 <p>
-    {{ if eq .Page.Params.Type "post" }}
+    {{ if eq .Page.Type "post" }}
     <small>Notice an error or mistake? Suggest an <a href="{{ .Site.Params.githubRepoUrl }}/edit/{{ .Site.Params.githubMainBranch }}/src/blog/content/{{ replace .Page.File.Path "\\" "/" }}">edit</a>.</small>
     {{ end }}
 </p>

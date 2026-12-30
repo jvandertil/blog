@@ -1,0 +1,43 @@
+{{ if .Store.Get "hasMermaid" }}
+  {{ $mermaid := "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.esm.min.mjs" }}
+
+  <link rel="modulepreload" href="{{ $mermaid }}"
+        integrity="sha256-YI2SAXdbqPi3bVp4rNCF2TXFWjsNO2ZEQJZdA31yg/4="
+        crossorigin="anonymous">
+
+  <script type="module">
+    import mermaid from '{{ $mermaid }}';
+
+    // Mermaid replaces the source with an SVG on the first render.
+    const diagrams = Array.from(document.querySelectorAll('pre.mermaid'), element => ({
+      element,
+      source: element.textContent
+    }));
+
+    async function renderDiagrams() {
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: document.body.dataset.theme === 'dark' ? 'dark' : 'default'
+      });
+
+      for (const { element, source } of diagrams) {
+        element.removeAttribute('data-processed');
+        element.textContent = source;
+      }
+
+      await mermaid.run({ nodes: diagrams.map(({ element }) => element) });
+    }
+
+    // Finish the current render before changing Mermaid's global theme.
+    let rendering = renderDiagrams().catch(console.error);
+    
+    const observer = new MutationObserver(() => {
+      rendering = rendering.then(renderDiagrams).catch(console.error);
+    });
+
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  </script>
+{{ end }}

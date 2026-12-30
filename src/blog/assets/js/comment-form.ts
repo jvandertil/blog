@@ -1,6 +1,6 @@
 namespace CommentForm {
     interface TurnstileApi {
-        render(element: HTMLElement, options: { sitekey: string; action: string }): string;
+        render(element: HTMLElement, options: { sitekey: string; action: string; theme: "light" | "dark"; appearance: "interaction-only" }): string;
         reset(widgetId: string): void;
     }
 
@@ -14,6 +14,7 @@ namespace CommentForm {
             this.form = document.getElementById(formId)! as HTMLFormElement;
 
             this.form.addEventListener("submit", e => this.submitEventHandler(e));
+
 
             if (renderTurnstile) {
                 this.renderTurnstile();
@@ -31,7 +32,8 @@ namespace CommentForm {
                 if (sitekey != null) {
                     let action = widget.dataset.action;
                     if (action != null) {
-                        this.turnstileWidgetId = turnstile.render(widget, { sitekey, action });
+                        const theme = document.body.dataset.theme === "dark" ? "dark" : "light";
+                        this.turnstileWidgetId = turnstile.render(widget, { sitekey, action, theme, appearance: "interaction-only" });
                     }
                 }
             } else {
